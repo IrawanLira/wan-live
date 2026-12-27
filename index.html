@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wann — Join Private Server Fisch</title>
+<meta name="description" content="Follow TikTok Wann lalu join private server Fisch bareng.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071820'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='800' font-size='34' fill='%23ff7a3d'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  /* ====== GANTI LINK DI BAGIAN CONFIG PALING BAWAH FILE ====== */
+  :root {
+    --bg: #071820;
+    --surface: #0d2630;
+    --surface-2: #123341;
+    --border: #1d4757;
+    --text: #e8f4f7;
+    --muted: #8fb3bf;
+    --accent: #ff7a3d;      /* warna pelampung pancing */
+    --accent-text: #1a0d05;
+    --discord: #5865f2;
+    --ok: #3ddc97;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1rem 2rem;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: auto 0 0 0; height: 140px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140'%3E%3Cpath fill='%230d2630' d='M0 60c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v80H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+    z-index: -1;
+  }
+  main { width: 100%; max-width: 420px; }
+
+  .profile { text-align: center; margin-bottom: 1.75rem; }
+  .avatar {
+    width: 88px; height: 88px; margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--accent);
+    display: grid; place-items: center;
+    font-size: 2.25rem; font-weight: 800; color: var(--accent);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; }
+  .tagline { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .step-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .step.done .num { background: var(--ok); border-color: var(--ok); color: #04210f; }
+  h2 { font-size: 1rem; font-weight: 700; }
+  .hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 100%; min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 0; border-radius: 10px;
+    font: inherit; font-weight: 700; font-size: 1rem;
+    text-decoration: none; cursor: pointer;
+    transition: transform .1s, filter .15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .btn-tiktok { background: var(--text); color: #071820; }
+  .btn-tiktok:hover { filter: brightness(0.92); }
+  .btn-ps { background: var(--accent); color: var(--accent-text); }
+  .btn-ps:hover { filter: brightness(1.08); }
+  .btn-secondary {
+    margin-top: 0.5rem; min-height: 40px;
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); font-size: 0.875rem;
+  }
+  .btn-secondary:hover { filter: brightness(1.12); }
+  .btn-discord { background: var(--discord); color: #ffffff; }
+  .btn-discord:hover { filter: brightness(1.08); }
+  .btn[aria-disabled="true"] {
+    background: var(--surface-2); color: var(--muted);
+    cursor: not-allowed; border: 1px dashed var(--border);
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .hidden { display: none; }
+
+  .progress {
+    height: 6px; border-radius: 3px; background: var(--surface-2);
+    overflow: hidden; margin-top: 0.75rem; display: none;
+  }
+  .progress.show { display: block; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
+  .status { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; min-height: 1.2em; }
+
+  .extras { display: grid; gap: 0.625rem; margin-top: 1rem; }
+  .extras:empty { display: none; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="profile">
+    <div class="avatar" id="avatar" aria-hidden="true">W</div>
+    <h1 id="displayName">Wann</h1>
+    <p class="tagline" id="tagline">Main Fisch bareng di private server 🎣</p>
+  </header>
+
+  <section class="step" id="step1" aria-labelledby="s1-title">
+    <div class="step-head">
+      <span class="num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="s1-title">Follow TikTok Wann dulu</h2>
+        <p class="hint">Setelah follow, balik lagi ke halaman ini.</p>
+      </div>
+    </div>
+    <a class="btn btn-tiktok" id="followBtn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
+      Follow di TikTok
+    </a>
+    <div class="progress" id="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="step" id="step2" aria-labelledby="s2-title">
+    <div class="step-head">
+      <span class="num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="s2-title">Join Private Server Fisch</h2>
+        <p class="hint">Terbuka otomatis setelah langkah 1.</p>
+      </div>
+    </div>
+    <a class="btn" id="psBtn" role="link" aria-disabled="true" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="psIcon"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span id="psText">Terkunci — follow dulu</span>
+    </a>
+    <button type="button" class="btn btn-secondary hidden" id="copyBtn">
+      Salin Link PS (kalau tidak langsung buka Roblox)
+    </button>
+  </section>
+
+  <section class="extras" id="extras" aria-label="Link lainnya"></section>
+
+  <footer>© Wann · Fisch Private Server</footer>
+</main>
+
+<script>
+  // ====================== CONFIG — CUKUP EDIT DI SINI ======================
+  const CONFIG = {
+    displayName: "Wann",
+    tagline: "Main Fisch bareng di private server 🎣",
+    tiktokUsername: "Wann",                                                            // tanpa @, contoh: "wann.gaming"
+    privateServerUrl: "https://www.roblox.com/share?code=85972cdf536b7a498fc489a3f89769f7&type=Server",
+    unlockSeconds: 8,                                                                  // jeda sebelum tombol PS terbuka
+    avatarUrl: "",                                                                     // opsional: link foto profil
+    discordUrl: "",                                                                    // isi link invite Discord kalau sudah ada (mis. "https://discord.gg/xxxx")
+    donateUrl: ""                                                                      // opsional: link Saweria / Trakteer
+  };
+  // ========================================================================
+
+  const KEY = "wann_followed";
+  const $ = (id) => document.getElementById(id);
+  const followBtn = $("followBtn"), psBtn = $("psBtn"), copyBtn = $("copyBtn");
+
+  $("displayName").textContent = CONFIG.displayName;
+  $("tagline").textContent = CONFIG.tagline;
+  followBtn.href = "https://www.tiktok.com/@" + CONFIG.tiktokUsername.replace(/^@/, "");
+  if (CONFIG.avatarUrl) {
+    const img = document.createElement("img");
+    img.src = CONFIG.avatarUrl;
+    img.alt = "";
+    $("avatar").replaceChildren(img);
+  }
+
+  function addExtraLink(url, label, cls, svgPath) {
+    if (!url) return;
+    const a = document.createElement("a");
+    a.className = "btn " + cls;
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = svgPath + "<span>" + label + "</span>";
+    $("extras").appendChild(a);
+  }
+
+  addExtraLink(
+    CONFIG.discordUrl,
+    "Join Discord Wann",
+    "btn-discord",
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.7 19.7 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>'
+  );
+  addExtraLink(
+    CONFIG.donateUrl,
+    "Dukung / Saweria",
+    "btn-secondary",
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'
+  );
+
+  function unlock() {
+    localStorage.setItem(KEY, "1");
+    $("step1").classList.add("done");
+    $("status").textContent = "Makasih udah follow! Server sudah terbuka 👇";
+    $("progress").classList.remove("show");
+    psBtn.href = CONFIG.privateServerUrl;
+    psBtn.target = "_blank";
+    psBtn.rel = "noopener";
+    psBtn.removeAttribute("aria-disabled");
+    psBtn.removeAttribute("role");
+    psBtn.classList.add("btn-ps");
+    $("psIcon").innerHTML = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+    $("psText").textContent = "Join Private Server Fisch";
+    copyBtn.classList.remove("hidden");
+  }
+
+  let endTime = 0, timer = null;
+  function tick() {
+    const left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    const pct = Math.min(100, ((CONFIG.unlockSeconds - left) / CONFIG.unlockSeconds) * 100);
+    $("bar").style.width = pct + "%";
+    if (left <= 0) {
+      clearInterval(timer);
+      timer = null;
+      unlock();
+    } else {
+      $("status").textContent = "Mengecek follow... " + left + " detik";
+    }
+  }
+
+  followBtn.addEventListener("click", () => {
+    if (timer || localStorage.getItem(KEY)) return;
+    endTime = Date.now() + CONFIG.unlockSeconds * 1000;
+    $("progress").classList.add("show");
+    tick();
+    timer = setInterval(tick, 250);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && timer) tick();
+  });
+
+  psBtn.addEventListener("click", (e) => {
+    if (psBtn.getAttribute("aria-disabled") === "true") {
+      e.preventDefault();
+      $("status").textContent = "Klik tombol Follow di TikTok dulu ya 🙏";
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(CONFIG.privateServerUrl);
+      copyBtn.textContent = "Link tersalin! Paste di Chrome/Safari";
+      setTimeout(() => {
+        copyBtn.textContent = "Salin Link PS (kalau tidak langsung buka Roblox)";
+      }, 2500);
+    } catch {
+      prompt("Salin link Private Server di bawah:", CONFIG.privateServerUrl);
+    }
+  });
+
+  if (localStorage.getItem(KEY)) unlock();
+</script>
+</body>
+</html>
