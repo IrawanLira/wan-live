@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wann — Join Private Server Fisch</title>
-<meta name="description" content="Follow TikTok Wann lalu join private server Fisch bareng.">
+<title>Wan — Live &amp; Private Server</title>
+<meta name="description" content="Follow TikTok Wan (@irawanlira) lalu join private server bareng.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071820'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='800' font-size='34' fill='%23ff7a3d'%3EW%3C/text%3E%3C/svg%3E">
 <style>
   /* ====== GANTI LINK DI BAGIAN CONFIG PALING BAWAH FILE ====== */
   :root {
-    --bg: #071820;
-    --surface: #0d2630;
-    --surface-2: #123341;
-    --border: #1d4757;
-    --text: #e8f4f7;
-    --muted: #8fb3bf;
-    --accent: #ff7a3d;      /* warna pelampung pancing */
+    --bg: #0f1419;
+    --surface: #171f26;
+    --surface-2: #1f2a33;
+    --border: #2c3a47;
+    --text: #eef3f7;
+    --muted: #93a4b3;
+    --accent: #ff7a3d;
     --accent-text: #1a0d05;
     --discord: #5865f2;
     --ok: #3ddc97;
@@ -29,12 +29,6 @@
     display: flex;
     justify-content: center;
     padding: 2.5rem 1rem 2rem;
-  }
-  body::after {
-    content: "";
-    position: fixed; inset: auto 0 0 0; height: 140px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140'%3E%3Cpath fill='%230d2630' d='M0 60c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v80H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
-    z-index: -1;
   }
   main { width: 100%; max-width: 420px; }
 
@@ -50,7 +44,8 @@
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
   h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; }
-  .tagline { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+  .handle { color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
+  .tagline { color: var(--muted); font-size: 0.9rem; margin-top: 0.35rem; }
 
   .step {
     background: var(--surface);
@@ -81,7 +76,7 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-  .btn-tiktok { background: var(--text); color: #071820; }
+  .btn-tiktok { background: var(--text); color: #0f1419; }
   .btn-tiktok:hover { filter: brightness(0.92); }
   .btn-ps { background: var(--accent); color: var(--accent-text); }
   .btn-ps:hover { filter: brightness(1.08); }
@@ -119,21 +114,22 @@
 <main>
   <header class="profile">
     <div class="avatar" id="avatar" aria-hidden="true">W</div>
-    <h1 id="displayName">Wann</h1>
-    <p class="tagline" id="tagline">Main Fisch bareng di private server 🎣</p>
+    <h1 id="displayName">Wan</h1>
+    <p class="handle" id="handleText">@irawanlira</p>
+    <p class="tagline" id="tagline">Mabar &amp; Link Live Streaming</p>
   </header>
 
   <section class="step" id="step1" aria-labelledby="s1-title">
     <div class="step-head">
       <span class="num" aria-hidden="true">1</span>
       <div>
-        <h2 id="s1-title">Follow TikTok Wann dulu</h2>
+        <h2 id="s1-title">Follow TikTok Wan dulu</h2>
         <p class="hint">Setelah follow, balik lagi ke halaman ini.</p>
       </div>
     </div>
     <a class="btn btn-tiktok" id="followBtn" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
-      Follow di TikTok
+      Follow @irawanlira
     </a>
     <div class="progress" id="progress" aria-hidden="true"><span id="bar"></span></div>
     <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -143,7 +139,7 @@
     <div class="step-head">
       <span class="num" aria-hidden="true">2</span>
       <div>
-        <h2 id="s2-title">Join Private Server Fisch</h2>
+        <h2 id="s2-title">Join Private Server</h2>
         <p class="hint">Terbuka otomatis setelah langkah 1.</p>
       </div>
     </div>
@@ -158,15 +154,15 @@
 
   <section class="extras" id="extras" aria-label="Link lainnya"></section>
 
-  <footer>© Wann · Fisch Private Server</footer>
+  <footer>© Wan · @irawanlira</footer>
 </main>
 
 <script>
   // ====================== CONFIG — CUKUP EDIT DI SINI ======================
   const CONFIG = {
-    displayName: "Wann",
-    tagline: "Main Fisch bareng di private server 🎣",
-    tiktokUsername: "Wann",                                                            // tanpa @, contoh: "wann.gaming"
+    displayName: "Wan",
+    tagline: "Mabar & Link Live Streaming",
+    tiktokUsername: "irawanlira",                                                      // username @ di TikTok
     privateServerUrl: "https://www.roblox.com/share?code=85972cdf536b7a498fc489a3f89769f7&type=Server",
     unlockSeconds: 8,                                                                  // jeda sebelum tombol PS terbuka
     avatarUrl: "",                                                                     // opsional: link foto profil
@@ -175,13 +171,15 @@
   };
   // ========================================================================
 
-  const KEY = "wann_followed";
+  const KEY = "wan_followed_v1";
   const $ = (id) => document.getElementById(id);
   const followBtn = $("followBtn"), psBtn = $("psBtn"), copyBtn = $("copyBtn");
+  const cleanHandle = CONFIG.tiktokUsername.replace(/^@/, "");
 
   $("displayName").textContent = CONFIG.displayName;
+  $("handleText").textContent = "@" + cleanHandle;
   $("tagline").textContent = CONFIG.tagline;
-  followBtn.href = "https://www.tiktok.com/@" + CONFIG.tiktokUsername.replace(/^@/, "");
+  followBtn.href = "https://www.tiktok.com/@" + cleanHandle;
   if (CONFIG.avatarUrl) {
     const img = document.createElement("img");
     img.src = CONFIG.avatarUrl;
@@ -202,7 +200,7 @@
 
   addExtraLink(
     CONFIG.discordUrl,
-    "Join Discord Wann",
+    "Join Discord",
     "btn-discord",
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.7 19.7 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>'
   );
@@ -225,7 +223,7 @@
     psBtn.removeAttribute("role");
     psBtn.classList.add("btn-ps");
     $("psIcon").innerHTML = '<path d="M5 12h14M13 6l6 6-6 6"/>';
-    $("psText").textContent = "Join Private Server Fisch";
+    $("psText").textContent = "Join Private Server";
     copyBtn.classList.remove("hidden");
   }
 
@@ -258,7 +256,7 @@
   psBtn.addEventListener("click", (e) => {
     if (psBtn.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
-      $("status").textContent = "Klik tombol Follow di TikTok dulu ya 🙏";
+      $("status").textContent = "Klik tombol Follow dulu ya 🙏";
     }
   });
 
