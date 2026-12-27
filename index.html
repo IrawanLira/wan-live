@@ -7,65 +7,54 @@
 <meta name="description" content="Follow TikTok Wan (@irawanlira) lalu join private server bareng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/jpeg" href="./avatar.jpg">
 <style>
   /* ====== GANTI LINK DI BAGIAN CONFIG PALING BAWAH FILE ====== */
   :root {
-    --bg: #090b10;
-    --surface: rgba(18, 22, 32, 0.9);
-    --surface-2: #191f2d;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.17);
-    --text: #f3f6fb;
-    --muted: #98a3b8;
-    --cyan: #25f4ee;
-    --rose: #fe2c55;
-    --amber: #ff7849;
-    --discord: #5865f2;
-    --ok: #22c55e;
-    --ok-soft: rgba(34, 197, 94, 0.15);
-    --radius-lg: 18px;
-    --radius-md: 12px;
+    --bg: #000000;
+    --surface: #0b0b14;
+    --text: #ffffff;
+    --muted: #a1a8b8;
+    --pink: #ff3cc7;
+    --violet: #8b5cf6;
+    --indigo: #4f46e5;
+    --cyan: #38bdf8;
+    --ok: #34d399;
+    --border: rgba(255, 255, 255, 0.16);
   }
 
   * { box-sizing: border-box; margin: 0; }
 
+  html { scroll-behavior: smooth; }
+
   body {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
     color: var(--text);
-    background-color: var(--bg);
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     display: flex;
-    justify-content: center;
-    padding: 2.25rem 1rem 2.5rem;
+    flex-direction: column;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Ambient glowing backdrop */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -25% -15% auto -15%;
-    height: 75vh;
-    background:
-      radial-gradient(circle at 25% 25%, rgba(37, 244, 238, 0.12) 0%, transparent 45%),
-      radial-gradient(circle at 75% 30%, rgba(254, 44, 85, 0.13) 0%, transparent 48%);
-    pointer-events: none;
-    z-index: -1;
-    animation: ambientFloat 12s ease-in-out infinite alternate;
-  }
-
-  @keyframes ambientFloat {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(0, 18px, 0) scale(1.05); }
-  }
-
+  /* Keyframes (transform & opacity only for smooth 60fps) */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    from { opacity: 0; transform: translate3d(0, 16px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
   }
 
   @keyframes spinRing {
@@ -73,91 +62,81 @@
   }
 
   @keyframes pulseDot {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
-    70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
   }
 
-  @keyframes unlockPop {
-    0% { transform: scale(0.97); }
-    55% { transform: scale(1.015); }
-    100% { transform: scale(1); }
-  }
-
-  @keyframes shineSweep {
+  @keyframes sweepShine {
     0% { transform: translateX(-140%) skewX(-20deg); }
-    35%, 100% { transform: translateX(260%) skewX(-20deg); }
+    40%, 100% { transform: translateX(260%) skewX(-20deg); }
   }
 
-  main {
+  /* Top Navigation Bar */
+  .topbar {
+    position: relative;
+    z-index: 10;
     width: 100%;
-    max-width: 430px;
-  }
-
-  /* Profile Header */
-  .profile {
-    text-align: center;
-    margin-bottom: 1.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .avatar-wrap {
-    position: relative;
-    width: 98px;
-    height: 98px;
-    margin: 0 auto 0.9rem;
-    padding: 3.5px;
-    border-radius: 50%;
-    box-shadow: 0 12px 32px rgba(254, 44, 85, 0.22);
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--text);
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
   }
 
-  .avatar-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+  .brand-thumb {
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, var(--cyan), var(--rose), var(--amber), var(--cyan));
-    animation: spinRing 6s linear infinite;
-  }
-
-  .avatar {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: var(--surface-2);
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 60, 199, 0.7);
+    background: var(--surface);
     display: grid;
     place-items: center;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 2.25rem;
-    font-weight: 700;
-    color: var(--text);
-    overflow: hidden;
-    border: 3px solid var(--bg);
+    font-size: 0.85rem;
   }
 
-  .avatar img {
+  .brand-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .live-pill {
+  .nav-pills {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .nav-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(25, 31, 45, 0.9);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 0.55rem;
+    gap: 0.45rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
   }
+
+  .nav-item:hover { color: var(--text); }
 
   .live-dot {
     width: 7px;
@@ -167,212 +146,228 @@
     animation: pulseDot 2s infinite;
   }
 
-  h1 {
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1.15;
-  }
-
-  .handle {
-    display: inline-block;
-    color: var(--cyan);
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-top: 0.2rem;
-  }
-
-  .tagline {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-top: 0.35rem;
-    line-height: 1.45;
-  }
-
-  /* Step Cards */
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-  }
-
-  .step {
-    position: relative;
-    min-width: 0;
-    background: var(--surface);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.125rem;
-    transition: border-color .25s ease, transform .2s ease;
-    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  #step1 { animation-delay: 0.08s; }
-  #step2 { animation-delay: 0.16s; }
-
-  .step.done {
-    border-color: rgba(34, 197, 94, 0.42);
-  }
-
-  .step.unlocked {
-    border-color: rgba(255, 120, 73, 0.52);
-    box-shadow: 0 14px 34px rgba(254, 44, 85, 0.12);
-    animation: unlockPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .step-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .step-head > div {
-    min-width: 0;
-  }
-
-  .num {
-    flex: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text);
-    transition: background-color .25s ease, border-color .25s ease, color .25s ease;
-  }
-
-  .step.done .num {
-    background: var(--ok-soft);
-    border-color: var(--ok);
-    color: var(--ok);
-  }
-
-  .step-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  h2 {
-    font-size: 1.02rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-top: 0.1rem;
-  }
-
-  .hint {
-    color: var(--muted);
-    font-size: 0.82rem;
-    margin-top: 0.18rem;
-    line-height: 1.4;
-  }
-
-  /* Buttons */
-  .btn {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    width: 100%;
-    min-height: 50px;
-    padding: 0.75rem 1rem;
-    border: 0;
-    border-radius: var(--radius-md);
-    font: inherit;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform .15s ease, filter .15s ease, background-color .15s ease;
-  }
-
-  .btn-main {
+  .nav-icons {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
   }
 
-  .btn:hover:not([aria-disabled="true"]) { transform: translateY(-1px); }
-  .btn:active:not([aria-disabled="true"]) { transform: scale(0.985); }
-  .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-
-  .btn svg { width: 19px; height: 19px; flex: none; }
-  .btn .arrow { width: 17px; height: 17px; opacity: 0.8; transition: transform .18s ease; }
-  .btn:hover .arrow { transform: translateX(3px); }
-
-  .btn-tiktok {
-    background: var(--text);
-    color: #090b10;
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
   }
-  .btn-tiktok:hover { filter: brightness(0.94); }
 
-  .btn-ps {
-    background: linear-gradient(135deg, var(--rose), var(--amber));
-    color: #ffffff;
-    box-shadow: 0 8px 22px rgba(254, 44, 85, 0.28);
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
   }
-  .btn-ps::after {
+
+  .icon-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .icon-btn svg { width: 17px; height: 17px; }
+
+  /* Hero Section */
+  main {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    padding: 3px;
+    border-radius: 50%;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 0 36px rgba(139, 92, 246, 0.32);
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+
+  .avatar-wrap::before {
     content: "";
     position: absolute;
     inset: 0;
-    width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    animation: shineSweep 3.8s ease-in-out infinite;
-    pointer-events: none;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--pink), var(--violet), var(--cyan), var(--pink));
+    animation: spinRing 7s linear infinite;
   }
-  .btn-ps:hover { filter: brightness(1.06); }
 
-  .btn-secondary {
-    justify-content: center;
-    margin-top: 0.55rem;
-    min-height: 44px;
-    background: var(--surface-2);
+  .avatar {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--surface);
+    border: 3px solid var(--bg);
+    display: grid;
+    place-items: center;
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    font-size: 1.9rem;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-title {
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.15rem, 7vw, 3.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .grad-text {
+    display: block;
+    background: linear-gradient(90deg, #ff3cc7 0%, #f472b6 32%, #c4b5fd 65%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .white-text {
+    display: block;
     color: var(--text);
-    border: 1px solid var(--border);
-    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+
+  .hero-sub {
+    max-width: 500px;
+    margin-top: 1.05rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+
+  .hero-sub strong {
+    color: var(--text);
     font-weight: 600;
   }
-  .btn-secondary:hover {
-    background: #21293b;
-    border-color: var(--border-strong);
+
+  /* Pill CTA Group (Serendale style) */
+  .cta-row {
+    margin-top: 1.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 470px;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
   }
 
-  .btn-discord {
-    background: var(--discord);
-    color: #ffffff;
-  }
-  .btn-discord:hover { filter: brightness(1.08); }
-
-  .btn[aria-disabled="true"] {
-    background: var(--surface-2);
-    color: var(--muted);
-    cursor: not-allowed;
-    border: 1px dashed var(--border-strong);
-    box-shadow: none;
-  }
-  .btn[aria-disabled="true"] .arrow { display: none; }
-
-  .hidden { display: none; }
-
-  /* Progress & Status */
-  .progress {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--surface-2);
+  .pill-btn {
+    position: relative;
     overflow: hidden;
-    margin-top: 0.8rem;
+    flex: 1 1 200px;
+    min-height: 50px;
+    padding: 0.78rem 1.4rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .pill-btn svg { width: 18px; height: 18px; flex: none; }
+  .pill-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .pill-btn:hover:not([aria-disabled="true"]) { transform: translateY(-2px); }
+  .pill-btn:active:not([aria-disabled="true"]) { transform: scale(0.98); }
+
+  /* Primary Pill: Gradient Border (matches "Get started") */
+  .pill-follow {
+    color: var(--text);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(#040407, #040407) padding-box,
+      linear-gradient(90deg, var(--pink), var(--violet), var(--cyan)) border-box;
+    box-shadow: 0 8px 26px rgba(139, 92, 246, 0.22);
+  }
+
+  .pill-follow.done {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--ok);
+    box-shadow: 0 6px 20px rgba(52, 211, 153, 0.15);
+  }
+
+  /* Secondary Pill: White Outline (locked) -> Illuminated CTA (unlocked) */
+  .pill-ps {
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px dashed rgba(255, 255, 255, 0.26);
+    cursor: not-allowed;
+  }
+
+  .pill-ps.unlocked {
+    color: #ffffff;
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, rgba(255, 60, 199, 0.26), rgba(124, 58, 237, 0.34));
+    box-shadow: 0 10px 30px rgba(255, 60, 199, 0.25);
+  }
+
+  .pill-ps.unlocked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: sweepShine 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Verification Status & Copy Fallback */
+  .feedback {
+    margin-top: 0.9rem;
+    min-height: 2.2rem;
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+  }
+
+  .progress {
+    width: 100%;
+    max-width: 280px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
     display: none;
   }
   .progress.show { display: block; }
@@ -380,25 +375,114 @@
     display: block;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, var(--cyan), var(--rose));
-    transition: width .2s linear;
+    background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+    transition: width 0.2s linear;
   }
 
   .status {
-    font-size: 0.82rem;
+    font-size: 0.83rem;
     color: var(--muted);
-    margin-top: 0.55rem;
-    min-height: 1.2em;
     font-variant-numeric: tabular-nums;
   }
   .status.ok { color: var(--ok); font-weight: 600; }
 
+  .copy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .copy-link:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .copy-link svg { width: 14px; height: 14px; }
+  .hidden { display: none; }
+
   .extras {
-    display: grid;
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.65rem;
-    margin-top: 0.875rem;
   }
   .extras:empty { display: none; }
+
+  .extra-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .extra-pill:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.35); }
+  .extra-pill svg { width: 16px; height: 16px; }
+
+  /* Bottom Custom Gaming Horizon Stage (replaces robot illustration) */
+  .stage-bg {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin-top: auto;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .stage-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -45px;
+    width: min(680px, 120vw);
+    height: 220px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(ellipse at 50% 80%, rgba(124, 58, 237, 0.45) 0%, rgba(255, 60, 199, 0.2) 38%, transparent 72%);
+    filter: blur(22px);
+    animation: pulseGlow 5s ease-in-out infinite;
+  }
+
+  .stage-svg {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .orb {
+    animation: floatOrb 5.5s ease-in-out infinite;
+  }
+  .orb-2 {
+    animation: floatOrb 7s ease-in-out 1.2s infinite;
+  }
+  .orb-3 {
+    animation: floatOrb 6.2s ease-in-out 2.1s infinite;
+  }
+
+  @media (min-width: 768px) {
+    .topbar { padding: 1.5rem 2rem; }
+    .nav-pills { display: inline-flex; }
+    main { padding-top: 2.25rem; }
+    .stage-bg { height: 260px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -409,74 +493,123 @@
 </style>
 </head>
 <body>
-<main>
-  <header class="profile">
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-thumb">
+        <img src="./avatar.jpg" alt="Wan" onerror="this.remove();this.parentElement.textContent='W'">
+      </span>
+      <span id="brandName">Wan</span>
+    </a>
+
+    <nav class="nav-pills" aria-label="Menu cepat">
+      <span class="nav-item"><span class="live-dot" aria-hidden="true"></span> Live Hub</span>
+      <a class="nav-item" id="navFollow" target="_blank" rel="noopener">TikTok @irawanlira</a>
+      <a class="nav-item" href="#actions">Private Server</a>
+    </nav>
+
+    <div class="nav-icons" id="topIcons">
+      <a class="icon-btn" id="iconTikTok" target="_blank" rel="noopener" aria-label="TikTok Wan">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
     <div class="avatar-wrap">
       <div class="avatar" id="avatar">
         <img src="./avatar.jpg" alt="Wan" onerror="this.remove();this.parentElement.textContent='W'">
       </div>
     </div>
-    <div class="live-pill">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span>Live Hub</span>
+
+    <h1 class="hero-title">
+      <span class="grad-text" id="heroLine1">Mabar Bareng Wan.</span>
+      <span class="white-text" id="heroLine2">Private Server.</span>
+    </h1>
+
+    <p class="hero-sub" id="tagline">
+      Follow TikTok <strong id="handleInline">@irawanlira</strong> dulu untuk membuka akses Private Server Roblox. Setelah follow, tombol join terbuka otomatis.
+    </p>
+
+    <div class="cta-row" id="actions">
+      <a class="pill-btn pill-follow" id="followBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="followIcon" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
+        <span id="followLabel">1. Follow @irawanlira</span>
+      </a>
+
+      <a class="pill-btn pill-ps" id="psBtn" role="link" aria-disabled="true" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="psIcon" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span id="psText">2. Terkunci</span>
+      </a>
     </div>
-    <h1 id="displayName">Wan</h1>
-    <p class="handle" id="handleText">@irawanlira</p>
-    <p class="tagline" id="tagline">Mabar &amp; Link Live Streaming</p>
-  </header>
 
-  <div class="steps">
-    <section class="step" id="step1" aria-labelledby="s1-title">
-      <div class="step-head">
-        <span class="num" id="s1-num" aria-hidden="true">1</span>
-        <div>
-          <p class="step-label">Langkah 1</p>
-          <h2 id="s1-title">Follow TikTok Wan dulu</h2>
-          <p class="hint">Klik tombol di bawah, follow, lalu balik lagi ke sini.</p>
-        </div>
-      </div>
-      <a class="btn btn-tiktok" id="followBtn" target="_blank" rel="noopener">
-        <span class="btn-main">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
-          <span id="followLabel">Follow @irawanlira</span>
-        </span>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+    <div class="feedback">
       <div class="progress" id="progress" aria-hidden="true"><span id="bar"></span></div>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="step" id="step2" aria-labelledby="s2-title">
-      <div class="step-head">
-        <span class="num" aria-hidden="true">2</span>
-        <div>
-          <p class="step-label">Langkah 2</p>
-          <h2 id="s2-title">Join Private Server</h2>
-          <p class="hint" id="s2-hint">Terbuka otomatis setelah menyelesaikan Langkah 1.</p>
-        </div>
-      </div>
-      <a class="btn" id="psBtn" role="link" aria-disabled="true" tabindex="0">
-        <span class="btn-main">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="psIcon"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span id="psText">Terkunci — follow dulu</span>
-        </span>
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <button type="button" class="btn btn-secondary hidden" id="copyBtn">
+      <p class="status" id="status" role="status" aria-live="polite">Klik Follow dulu untuk membuka Private Server.</p>
+      <button type="button" class="copy-link hidden" id="copyBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span id="copyText">Salin Link PS (jika Roblox tidak langsung terbuka)</span>
+        <span id="copyText">Salin Link PS</span>
       </button>
-    </section>
-  </div>
+    </div>
 
-  <section class="extras" id="extras" aria-label="Link lainnya"></section>
-</main>
+    <section class="extras" id="extras" aria-label="Link lainnya"></section>
+  </main>
+
+  <!-- Custom Neon Horizon & Cyber Portal Visual (pengganti ilustrasi robot) -->
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-glow"></div>
+    <svg class="stage-svg" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.35"/>
+        </linearGradient>
+        <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#05050a" stop-opacity="0.95"/>
+        </linearGradient>
+        <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff3cc7" stop-opacity="0.55"/>
+          <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="orbA" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#e0f2fe"/>
+          <stop offset="45%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#312e81"/>
+        </radialGradient>
+        <radialGradient id="orbB" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fce7f3"/>
+          <stop offset="45%" stop-color="#ff3cc7"/>
+          <stop offset="100%" stop-color="#4c1d95"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Back curved horizon -->
+      <path d="M0 190 Q 240 110 480 165 T 960 155 T 1440 130 L 1440 260 L 0 260 Z" fill="url(#waveFill)" stroke="url(#waveGrad1)" stroke-width="1.5"/>
+      <!-- Front subtle wave -->
+      <path d="M0 220 Q 320 155 680 195 T 1440 175 L 1440 260 L 0 260 Z" fill="#06060c" fill-opacity="0.82" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.2"/>
+
+      <!-- Central glowing portal rings -->
+      <ellipse cx="720" cy="228" rx="280" ry="62" fill="url(#portalCore)"/>
+      <ellipse cx="720" cy="232" rx="210" ry="38" fill="none" stroke="url(#waveGrad1)" stroke-width="2" stroke-opacity="0.85"/>
+      <ellipse cx="720" cy="234" rx="140" ry="22" fill="none" stroke="#ff3cc7" stroke-opacity="0.55" stroke-width="1.5"/>
+      <ellipse cx="720" cy="235" rx="75" ry="11" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5"/>
+
+      <!-- Floating ambient orbs -->
+      <circle class="orb" cx="240" cy="110" r="14" fill="url(#orbA)" opacity="0.85"/>
+      <circle class="orb-2" cx="1210" cy="96" r="18" fill="url(#orbB)" opacity="0.85"/>
+      <circle class="orb-3" cx="465" cy="160" r="7" fill="#c4b5fd" opacity="0.75"/>
+      <circle class="orb" cx="985" cy="152" r="8" fill="#38bdf8" opacity="0.7"/>
+    </svg>
+  </div>
 
 <script>
   // ====================== CONFIG — CUKUP EDIT DI SINI ======================
   const CONFIG = {
     displayName: "Wan",
-    tagline: "Mabar & Link Live Streaming",
+    heroLine1: "Mabar Bareng Wan.",
+    heroLine2: "Private Server.",
     tiktokUsername: "irawanlira",                                                      // username @ di TikTok
     privateServerUrl: "https://www.roblox.com/share?code=85972cdf536b7a498fc489a3f89769f7&type=Server",
     unlockSeconds: 8,                                                                  // jeda sebelum tombol PS terbuka
@@ -490,63 +623,74 @@
   const $ = (id) => document.getElementById(id);
   const followBtn = $("followBtn"), psBtn = $("psBtn"), copyBtn = $("copyBtn");
   const cleanHandle = CONFIG.tiktokUsername.replace(/^@/, "");
+  const tiktokUrl = "https://www.tiktok.com/@" + cleanHandle;
 
-  $("displayName").textContent = CONFIG.displayName;
-  $("handleText").textContent = "@" + cleanHandle;
-  $("tagline").textContent = CONFIG.tagline;
-  $("followLabel").textContent = "Follow @" + cleanHandle;
-  followBtn.href = "https://www.tiktok.com/@" + cleanHandle;
+  $("brandName").textContent = CONFIG.displayName;
+  $("heroLine1").textContent = CONFIG.heroLine1;
+  $("heroLine2").textContent = CONFIG.heroLine2;
+  $("handleInline").textContent = "@" + cleanHandle;
+  $("followLabel").textContent = "1. Follow @" + cleanHandle;
+  $("navFollow").textContent = "TikTok @" + cleanHandle;
+  $("navFollow").href = tiktokUrl;
+  $("iconTikTok").href = tiktokUrl;
+  followBtn.href = tiktokUrl;
 
   if (CONFIG.avatarUrl && CONFIG.avatarUrl !== "./avatar.jpg") {
     const img = document.createElement("img");
     img.src = CONFIG.avatarUrl;
     img.alt = CONFIG.displayName;
     $("avatar").replaceChildren(img);
+    document.querySelector(".brand-thumb").replaceChildren(img.cloneNode());
   }
 
-  function addExtraLink(url, label, cls, svgPath) {
+  function addExtraLink(url, label, svgPath) {
     if (!url) return;
     const a = document.createElement("a");
-    a.className = "btn " + cls;
+    a.className = "extra-pill";
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener";
-    a.innerHTML =
-      '<span class="btn-main">' + svgPath + '<span>' + label + '</span></span>' +
-      '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    a.innerHTML = svgPath + "<span>" + label + "</span>";
     $("extras").appendChild(a);
+
+    const icon = document.createElement("a");
+    icon.className = "icon-btn";
+    icon.href = url;
+    icon.target = "_blank";
+    icon.rel = "noopener";
+    icon.setAttribute("aria-label", label);
+    icon.innerHTML = svgPath;
+    $("topIcons").appendChild(icon);
   }
 
   addExtraLink(
     CONFIG.discordUrl,
     "Join Discord",
-    "btn-discord",
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.7 19.7 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>'
   );
   addExtraLink(
     CONFIG.donateUrl,
-    "Dukung / Saweria",
-    "btn-secondary",
+    "Saweria",
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'
   );
 
   function unlock() {
     localStorage.setItem(KEY, "1");
-    $("step1").classList.add("done");
-    $("step2").classList.add("unlocked");
-    $("s1-num").innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-    $("status").textContent = "Terima kasih sudah follow! Server sudah terbuka.";
-    $("status").classList.add("ok");
+    followBtn.classList.add("done");
+    $("followIcon").innerHTML = '<polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    $("followLabel").textContent = "Sudah Follow";
+
     $("progress").classList.remove("show");
-    $("s2-hint").textContent = "Klik tombol di bawah untuk langsung masuk ke server.";
+    $("status").textContent = "Akses terbuka! Klik Join Private Server untuk langsung masuk.";
+    $("status").classList.add("ok");
 
     psBtn.href = CONFIG.privateServerUrl;
     psBtn.target = "_blank";
     psBtn.rel = "noopener";
     psBtn.removeAttribute("aria-disabled");
     psBtn.removeAttribute("role");
-    psBtn.classList.add("btn-ps");
-    $("psIcon").innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+    psBtn.classList.add("unlocked");
+    $("psIcon").innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
     $("psText").textContent = "Join Private Server";
     copyBtn.classList.remove("hidden");
   }
@@ -580,17 +724,15 @@
   psBtn.addEventListener("click", (e) => {
     if (psBtn.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
-      $("status").textContent = "Silakan klik Follow @" + cleanHandle + " dulu ya.";
+      $("status").textContent = "Klik tombol Follow @" + cleanHandle + " dulu ya.";
     }
   });
 
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CONFIG.privateServerUrl);
-      $("copyText").textContent = "Link tersalin! Paste di Chrome/Safari";
-      setTimeout(() => {
-        $("copyText").textContent = "Salin Link PS (jika Roblox tidak langsung terbuka)";
-      }, 2500);
+      $("copyText").textContent = "Tersalin! Paste di Chrome/Safari";
+      setTimeout(() => { $("copyText").textContent = "Salin Link PS"; }, 2500);
     } catch {
       prompt("Salin link Private Server di bawah:", CONFIG.privateServerUrl);
     }
