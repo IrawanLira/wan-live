@@ -61,12 +61,6 @@
     to { transform: rotate(360deg); }
   }
 
-  @keyframes pulseDot {
-    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-  }
-
   @keyframes sweepShine {
     0% { transform: translateX(-140%) skewX(-20deg); }
     40%, 100% { transform: translateX(260%) skewX(-20deg); }
@@ -116,34 +110,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-
-  .nav-pills {
-    display: none;
-    align-items: center;
-    gap: 1.75rem;
-    font-size: 0.875rem;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .nav-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .nav-item:hover { color: var(--text); }
-
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ok);
-    animation: pulseDot 2s infinite;
   }
 
   .nav-icons {
@@ -441,7 +407,7 @@
     width: 100%;
     height: clamp(165px, 24vh, 235px);
     margin-top: auto;
-    overflow: hidden;
+    overflow: visible;
     pointer-events: none;
     user-select: none;
   }
@@ -449,17 +415,17 @@
   .stage-glow {
     position: absolute;
     left: 50%;
-    bottom: -45px;
-    width: min(680px, 120vw);
-    height: 220px;
+    bottom: 0;
+    width: min(680px, 100vw);
+    height: 190px;
     transform: translateX(-50%);
     background:
-      radial-gradient(ellipse at 50% 80%, rgba(124, 58, 237, 0.45) 0%, rgba(255, 60, 199, 0.2) 38%, transparent 72%);
+      radial-gradient(ellipse at 50% 95%, rgba(124, 58, 237, 0.48) 0%, rgba(255, 60, 199, 0.22) 40%, transparent 74%);
     filter: blur(22px);
     animation: pulseGlow 5s ease-in-out infinite;
   }
 
-  .stage-svg {
+  .stage-waves {
     position: absolute;
     inset: auto 0 0 0;
     width: 100%;
@@ -467,19 +433,60 @@
     display: block;
   }
 
+  .stage-portal {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(640px, 100vw);
+    height: 115px;
+    display: block;
+  }
+
   .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
     animation: floatOrb 5.5s ease-in-out infinite;
   }
-  .orb-2 {
+  .orb-left-lg {
+    left: clamp(28px, 14%, 220px);
+    bottom: 62%;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 48%, #312e81 100%);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+  }
+  .orb-right-lg {
+    right: clamp(24px, 13%, 200px);
+    bottom: 66%;
+    width: 34px;
+    height: 34px;
+    background: radial-gradient(circle at 32% 30%, #fce7f3 0%, #ff3cc7 48%, #4c1d95 100%);
+    box-shadow: 0 0 26px rgba(255, 60, 199, 0.5);
     animation: floatOrb 7s ease-in-out 1.2s infinite;
   }
-  .orb-3 {
+  .orb-left-sm {
+    left: 31%;
+    bottom: 42%;
+    width: 13px;
+    height: 13px;
+    background: radial-gradient(circle at 32% 30%, #f5f3ff 0%, #c4b5fd 60%, #4c1d95 100%);
+    opacity: 0.85;
     animation: floatOrb 6.2s ease-in-out 2.1s infinite;
+  }
+  .orb-right-sm {
+    right: 30%;
+    bottom: 46%;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 65%, #1e3a8a 100%);
+    opacity: 0.8;
+    animation: floatOrb 6s ease-in-out 0.8s infinite;
   }
 
   @media (min-width: 768px) {
     .topbar { padding: 1.25rem 2rem; }
-    .nav-pills { display: inline-flex; }
     .stage-bg { height: clamp(180px, 25vh, 245px); }
   }
 
@@ -499,12 +506,6 @@
       </span>
       <span id="brandName">Wan</span>
     </a>
-
-    <nav class="nav-pills" aria-label="Menu cepat">
-      <span class="nav-item"><span class="live-dot" aria-hidden="true"></span> Live Hub</span>
-      <a class="nav-item" id="navFollow" target="_blank" rel="noopener">TikTok @irawanlira</a>
-      <a class="nav-item" href="#actions">Private Server</a>
-    </nav>
 
     <div class="nav-icons" id="topIcons">
       <a class="icon-btn" id="iconTikTok" target="_blank" rel="noopener" aria-label="TikTok Wan">
@@ -556,51 +557,45 @@
   <!-- Custom Neon Horizon & Cyber Portal Visual (pengganti ilustrasi robot) -->
   <div class="stage-bg" aria-hidden="true">
     <div class="stage-glow"></div>
-    <svg class="stage-svg" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+    <svg class="stage-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
       <defs>
         <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
-          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.7"/>
-          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.35"/>
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.4"/>
         </linearGradient>
         <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#05050a" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#05050a" stop-opacity="0.96"/>
         </linearGradient>
+      </defs>
+      <path d="M0 175 Q 240 95 480 150 T 960 140 T 1440 115 L 1440 240 L 0 240 Z" fill="url(#waveFill)" stroke="url(#waveGrad1)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <path d="M0 205 Q 320 140 680 180 T 1440 160 L 1440 240 L 0 240 Z" fill="#06060c" fill-opacity="0.82" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <svg class="stage-portal" viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
+      <defs>
         <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ff3cc7" stop-opacity="0.55"/>
           <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.35"/>
           <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="orbA" cx="35%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#e0f2fe"/>
-          <stop offset="45%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#312e81"/>
-        </radialGradient>
-        <radialGradient id="orbB" cx="35%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#fce7f3"/>
-          <stop offset="45%" stop-color="#ff3cc7"/>
-          <stop offset="100%" stop-color="#4c1d95"/>
-        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
+          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.7"/>
+        </linearGradient>
       </defs>
-
-      <!-- Back curved horizon -->
-      <path d="M0 190 Q 240 110 480 165 T 960 155 T 1440 130 L 1440 260 L 0 260 Z" fill="url(#waveFill)" stroke="url(#waveGrad1)" stroke-width="1.5"/>
-      <!-- Front subtle wave -->
-      <path d="M0 220 Q 320 155 680 195 T 1440 175 L 1440 260 L 0 260 Z" fill="#06060c" fill-opacity="0.82" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.2"/>
-
-      <!-- Central glowing portal rings -->
-      <ellipse cx="720" cy="228" rx="280" ry="62" fill="url(#portalCore)"/>
-      <ellipse cx="720" cy="232" rx="210" ry="38" fill="none" stroke="url(#waveGrad1)" stroke-width="2" stroke-opacity="0.85"/>
-      <ellipse cx="720" cy="234" rx="140" ry="22" fill="none" stroke="#ff3cc7" stroke-opacity="0.55" stroke-width="1.5"/>
-      <ellipse cx="720" cy="235" rx="75" ry="11" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5"/>
-
-      <!-- Floating ambient orbs -->
-      <circle class="orb" cx="240" cy="110" r="14" fill="url(#orbA)" opacity="0.85"/>
-      <circle class="orb-2" cx="1210" cy="96" r="18" fill="url(#orbB)" opacity="0.85"/>
-      <circle class="orb-3" cx="465" cy="160" r="7" fill="#c4b5fd" opacity="0.75"/>
-      <circle class="orb" cx="985" cy="152" r="8" fill="#38bdf8" opacity="0.7"/>
+      <ellipse cx="320" cy="96" rx="280" ry="56" fill="url(#portalCore)"/>
+      <ellipse cx="320" cy="100" rx="210" ry="34" fill="none" stroke="url(#ringGrad)" stroke-width="1.8" stroke-opacity="0.85"/>
+      <ellipse cx="320" cy="102" rx="140" ry="20" fill="none" stroke="#ff3cc7" stroke-opacity="0.6" stroke-width="1.5"/>
+      <ellipse cx="320" cy="103" rx="75" ry="10" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5"/>
     </svg>
+
+    <span class="orb orb-left-lg"></span>
+    <span class="orb orb-right-lg"></span>
+    <span class="orb orb-left-sm"></span>
+    <span class="orb orb-right-sm"></span>
   </div>
 
 <script>
@@ -629,8 +624,6 @@
   $("heroLine2").textContent = CONFIG.heroLine2;
   $("handleInline").textContent = "@" + cleanHandle;
   $("followLabel").textContent = "1. Follow @" + cleanHandle;
-  $("navFollow").textContent = "TikTok @" + cleanHandle;
-  $("navFollow").href = tiktokUrl;
   $("iconTikTok").href = tiktokUrl;
   followBtn.href = tiktokUrl;
 
