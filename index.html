@@ -144,12 +144,14 @@
 
   /* Step Cards */
   .steps {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.875rem;
   }
 
   .step {
     position: relative;
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -168,9 +170,13 @@
 
   .step-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     margin-bottom: 0.9rem;
+  }
+
+  .step-head > div {
+    min-width: 0;
   }
 
   .num {
