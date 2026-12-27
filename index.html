@@ -3,337 +3,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wan — Live &amp; Private Server</title>
+<title>Wan — Live Hub &amp; Private Server</title>
 <meta name="description" content="Follow TikTok Wan (@irawanlira) lalu join private server bareng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/jpeg" href="./avatar.jpg">
 <style>
   /* ====== GANTI LINK DI BAGIAN CONFIG PALING BAWAH FILE ====== */
   :root {
-    --bg: #000000;
-    --surface: #0b0b14;
-    --text: #ffffff;
-    --muted: #a1a8b8;
-    --pink: #ff3cc7;
-    --violet: #8b5cf6;
-    --indigo: #4f46e5;
-    --cyan: #38bdf8;
-    --ok: #34d399;
-    --border: rgba(255, 255, 255, 0.16);
+    --paper: #f2efe9;
+    --surface: #faf8f4;
+    --ink: #0d0d0d;
+    --muted: #4b4b48;
+    --vermilion: #ff3b00;
+    --volt: #d7ff00;
+    --cobalt: #0038ff;
+    --line: 1.5px;
   }
 
   * { box-sizing: border-box; margin: 0; }
 
-  html { scroll-behavior: smooth; }
-
   body {
-    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
-    overflow-x: hidden;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    padding: clamp(0.75rem, 2.5vw, 1.75rem);
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Keyframes (transform & opacity only for smooth 60fps) */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translate3d(0, 16px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-
-  @keyframes floatOrb {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -14px, 0); }
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 0.72; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.04); }
-  }
-
-  @keyframes spinRing {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes sweepShine {
-    0% { transform: translateX(-140%) skewX(-20deg); }
-    40%, 100% { transform: translateX(260%) skewX(-20deg); }
-  }
-
-  /* Top Navigation Bar */
-  .topbar {
-    position: relative;
-    z-index: 10;
+  /* Strict outer architectural frame */
+  .frame {
     width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 1.25rem 1.5rem;
+    max-width: 1040px;
+    border: var(--line) solid var(--ink);
+    background: var(--ink);
+    display: grid;
+    gap: var(--line);
+  }
+
+  .cell {
+    background: var(--paper);
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    min-width: 0;
+  }
+
+  /* Top Masthead Grid */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--line);
+    background: var(--ink);
+  }
+
+  .mast-left {
+    background: var(--surface);
+    padding: 0.8rem 1.15rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    gap: 0.75rem;
+    min-width: 0;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
     text-decoration: none;
-    color: var(--text);
-    font-family: "Outfit", sans-serif;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--vermilion);
+    flex: none;
+  }
+
+  .handle-tag {
+    font-size: 0.8rem;
     font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
   }
 
-  .brand-thumb {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 1.5px solid rgba(255, 60, 199, 0.7);
+  .mast-right {
     background: var(--surface);
-    display: grid;
-    place-items: center;
-    font-size: 0.85rem;
+    display: flex;
+    align-items: stretch;
   }
 
-  .brand-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .nav-icons {
+  .mast-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-  }
-
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 0.45rem;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink);
     text-decoration: none;
-    transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
   }
 
-  .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-1px);
+  .mast-link:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .icon-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .icon-btn svg { width: 17px; height: 17px; }
-
-  /* Hero Section */
-  main {
-    position: relative;
-    z-index: 5;
-    flex: 1;
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: clamp(0.75rem, 3vh, 2rem) 1.25rem 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .mast-link:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: -3px;
   }
 
-  .avatar-wrap {
-    position: relative;
-    width: 84px;
-    height: 84px;
-    padding: 3px;
-    border-radius: 50%;
-    margin-bottom: 1.15rem;
-    box-shadow: 0 0 36px rgba(139, 92, 246, 0.32);
-    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-  }
+  .mast-link svg { width: 15px; height: 15px; flex: none; }
 
-  .avatar-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, var(--pink), var(--violet), var(--cyan), var(--pink));
-    animation: spinRing 7s linear infinite;
-  }
-
-  .avatar {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--surface);
-    border: 3px solid var(--bg);
+  /* Hero Row: Avatar Block + Giant Tight Display Type */
+  .hero-grid {
     display: grid;
-    place-items: center;
-    font-family: "Outfit", sans-serif;
-    font-weight: 800;
-    font-size: 1.9rem;
+    grid-template-columns: 1fr;
+    gap: var(--line);
+    background: var(--ink);
   }
 
-  .avatar img {
+  .avatar-cell {
+    background: var(--vermilion);
+    padding: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-width: 0;
+  }
+
+  .avatar-box {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-height: 290px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--ink);
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .avatar-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .hero-title {
-    font-family: "Outfit", sans-serif;
-    font-weight: 700;
-    font-size: clamp(2.15rem, 7vw, 3.85rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  .avatar-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-size: 4rem;
+    font-weight: 800;
   }
 
-  .grad-text {
-    display: block;
-    background: linear-gradient(90deg, #ff3cc7 0%, #f472b6 32%, #c4b5fd 65%, #7c3aed 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .avatar-caption {
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
   }
 
-  .white-text {
-    display: block;
-    color: var(--text);
-    margin-top: 0.1rem;
+  .hero-cell {
+    background: var(--surface);
+    padding: clamp(1.25rem, 3.2vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 0;
   }
 
-  .hero-sub {
-    max-width: 500px;
-    margin-top: 1.05rem;
-    color: var(--muted);
-    font-size: 0.96rem;
-    line-height: 1.6;
-    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-  }
-
-  .hero-sub strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  /* Pill CTA Group (Serendale style) */
-  .cta-row {
-    margin-top: 1.65rem;
+  .kicker-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.85rem;
-    width: 100%;
-    max-width: 470px;
-    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    gap: 0.5rem;
   }
 
-  .pill-btn {
-    position: relative;
-    overflow: hidden;
-    flex: 1 1 200px;
-    min-height: 50px;
-    padding: 0.78rem 1.4rem;
-    border-radius: 999px;
-    display: inline-flex;
+  .tag {
+    display: inline-block;
+    padding: 0.28rem 0.55rem;
+    border: var(--line) solid var(--ink);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .tag-accent {
+    background: var(--vermilion);
+    color: var(--ink);
+  }
+
+  .tag-ok {
+    background: var(--volt);
+    color: var(--ink);
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 7vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .hero-title .hl {
+    color: var(--vermilion);
+  }
+
+  .hero-desc {
+    max-width: 52ch;
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .hero-desc strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* 2-Column Strict Action Grid */
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--line);
+    background: var(--ink);
+  }
+
+  .step-cell {
+    background: var(--paper);
+    padding: clamp(1.15rem, 2.8vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  .step-cell.is-unlocked {
+    background: var(--surface);
+  }
+
+  .step-top {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .step-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .step-title {
+    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-transform: uppercase;
+  }
+
+  .step-copy {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    line-height: 1.45;
+  }
+
+  /* Crisp Sharp Buttons */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 54px;
+    padding: 0.85rem 1.1rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 0;
     font: inherit;
-    font-size: 0.94rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.16s ease, filter 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
   }
 
-  .pill-btn svg { width: 18px; height: 18px; flex: none; }
-  .pill-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-  .pill-btn:hover:not([aria-disabled="true"]) { transform: translateY(-2px); }
-  .pill-btn:active:not([aria-disabled="true"]) { transform: scale(0.98); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  .btn:active:not([aria-disabled="true"]) { transform: translate(2px, 2px); }
 
-  /* Primary Pill: Gradient Border (matches "Get started") */
-  .pill-follow {
-    color: var(--text);
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(#040407, #040407) padding-box,
-      linear-gradient(90deg, var(--pink), var(--violet), var(--cyan)) border-box;
-    box-shadow: 0 8px 26px rgba(139, 92, 246, 0.22);
+  .btn-follow {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-follow:hover {
+    background: var(--cobalt);
+    color: #ffffff;
   }
 
-  .pill-follow.done {
-    border-color: rgba(52, 211, 153, 0.55);
-    background: rgba(52, 211, 153, 0.1);
-    color: var(--ok);
-    box-shadow: 0 6px 20px rgba(52, 211, 153, 0.15);
+  .btn-follow.done {
+    background: var(--volt);
+    color: var(--ink);
   }
 
-  /* Secondary Pill: White Outline (locked) -> Illuminated CTA (unlocked) */
-  .pill-ps {
+  .btn-ps {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--paper),
+      var(--paper) 10px,
+      #e6e2da 10px,
+      #e6e2da 20px
+    );
     color: var(--muted);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1.5px dashed rgba(255, 255, 255, 0.26);
+    border-style: dashed;
     cursor: not-allowed;
   }
 
-  .pill-ps.unlocked {
-    color: #ffffff;
+  .btn-ps.unlocked {
+    background: var(--vermilion);
+    color: var(--ink);
+    border-style: solid;
     cursor: pointer;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    background: linear-gradient(135deg, rgba(255, 60, 199, 0.26), rgba(124, 58, 237, 0.34));
-    box-shadow: 0 10px 30px rgba(255, 60, 199, 0.25);
   }
 
-  .pill-ps.unlocked::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 42%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    animation: sweepShine 3.6s ease-in-out infinite;
-    pointer-events: none;
+  .btn-ps.unlocked:hover {
+    background: var(--volt);
+    color: var(--ink);
   }
 
-  /* Verification Status & Copy Fallback */
-  .feedback {
-    margin-top: 0.9rem;
-    min-height: 2.2rem;
-    width: 100%;
-    max-width: 390px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.55rem;
-    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+  .btn-copy {
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+  }
+  .btn-copy:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
+  .hidden { display: none; }
+
+  /* Progress & Status */
   .progress {
+    height: 10px;
     width: 100%;
-    max-width: 280px;
-    height: 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
-    overflow: hidden;
+    border: var(--line) solid var(--ink);
+    background: var(--surface);
+    margin-top: 0.75rem;
     display: none;
   }
   .progress.show { display: block; }
@@ -341,269 +398,214 @@
     display: block;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+    background: var(--vermilion);
     transition: width 0.2s linear;
   }
 
   .status {
-    font-size: 0.83rem;
+    margin-top: 0.55rem;
+    min-height: 1.25em;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .status.ok { color: var(--ok); font-weight: 600; }
 
-  .copy-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.8rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-  }
-  .copy-link:hover {
-    color: var(--text);
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-  }
-  .copy-link svg { width: 14px; height: 14px; }
-  .hidden { display: none; }
+  .status.ok { color: var(--ink); }
 
+  /* Optional Extras Row */
   .extras {
-    margin-top: 0.9rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--line);
+    background: var(--ink);
   }
   .extras:empty { display: none; }
 
-  .extra-pill {
-    display: inline-flex;
+  .extra-cell {
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    display: flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.55rem 1.05rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    font-size: 0.84rem;
-    font-weight: 600;
+    justify-content: space-between;
+    gap: 0.75rem;
     text-decoration: none;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    transition: background-color 0.12s ease, color 0.12s ease;
   }
-  .extra-pill:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.35); }
-  .extra-pill svg { width: 16px; height: 16px; }
-
-  /* Bottom Custom Gaming Horizon Stage (replaces robot illustration) */
-  .stage-bg {
-    position: relative;
-    width: 100%;
-    height: clamp(165px, 24vh, 235px);
-    margin-top: auto;
-    overflow: visible;
-    pointer-events: none;
-    user-select: none;
+  .extra-cell:hover {
+    background: var(--cobalt);
+    color: #ffffff;
   }
+  .extra-cell svg { width: 18px; height: 18px; flex: none; }
 
-  .stage-glow {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: min(680px, 100vw);
-    height: 190px;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(ellipse at 50% 95%, rgba(124, 58, 237, 0.48) 0%, rgba(255, 60, 199, 0.22) 40%, transparent 74%);
-    filter: blur(22px);
-    animation: pulseGlow 5s ease-in-out infinite;
+  /* Strict 3-Column Spec Bar (No copyright watermark) */
+  .spec-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--line);
+    background: var(--ink);
   }
 
-  .stage-waves {
-    position: absolute;
-    inset: auto 0 0 0;
-    width: 100%;
-    height: 100%;
-    display: block;
+  .spec-cell {
+    background: var(--surface);
+    padding: 0.8rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
-  .stage-portal {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: min(640px, 100vw);
-    height: 115px;
-    display: block;
+  .spec-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
   }
 
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
-    animation: floatOrb 5.5s ease-in-out infinite;
-  }
-  .orb-left-lg {
-    left: clamp(28px, 14%, 220px);
-    bottom: 62%;
-    width: 28px;
-    height: 28px;
-    background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 48%, #312e81 100%);
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
-  }
-  .orb-right-lg {
-    right: clamp(24px, 13%, 200px);
-    bottom: 66%;
-    width: 34px;
-    height: 34px;
-    background: radial-gradient(circle at 32% 30%, #fce7f3 0%, #ff3cc7 48%, #4c1d95 100%);
-    box-shadow: 0 0 26px rgba(255, 60, 199, 0.5);
-    animation: floatOrb 7s ease-in-out 1.2s infinite;
-  }
-  .orb-left-sm {
-    left: 31%;
-    bottom: 42%;
-    width: 13px;
-    height: 13px;
-    background: radial-gradient(circle at 32% 30%, #f5f3ff 0%, #c4b5fd 60%, #4c1d95 100%);
-    opacity: 0.85;
-    animation: floatOrb 6.2s ease-in-out 2.1s infinite;
-  }
-  .orb-right-sm {
-    right: 30%;
-    bottom: 46%;
-    width: 15px;
-    height: 15px;
-    background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 65%, #1e3a8a 100%);
-    opacity: 0.8;
-    animation: floatOrb 6s ease-in-out 0.8s infinite;
+  .spec-val {
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  @media (min-width: 768px) {
-    .topbar { padding: 1.25rem 2rem; }
-    .stage-bg { height: clamp(180px, 25vh, 245px); }
+  @media (min-width: 720px) {
+    body { align-items: center; }
+    .hero-grid { grid-template-columns: 280px 1fr; }
+    .avatar-box { max-height: none; }
+    .action-grid { grid-template-columns: 1fr 1fr; }
+    .spec-bar { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-    }
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="#" class="brand">
-      <span class="brand-thumb">
-        <img src="./avatar.jpg" alt="Wan" onerror="this.remove();this.parentElement.textContent='W'">
-      </span>
-      <span id="brandName">Wan</span>
-    </a>
-
-    <div class="nav-icons" id="topIcons">
-      <a class="icon-btn" id="iconTikTok" target="_blank" rel="noopener" aria-label="TikTok Wan">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
-      </a>
-    </div>
-  </header>
-
-  <main>
-    <div class="avatar-wrap">
-      <div class="avatar" id="avatar">
-        <img src="./avatar.jpg" alt="Wan" onerror="this.remove();this.parentElement.textContent='W'">
+  <div class="frame">
+    <header class="masthead">
+      <div class="mast-left">
+        <a href="#" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="brandName">WAN // LIVE HUB</span>
+        </a>
+        <span class="handle-tag" id="handleText">@irawanlira</span>
       </div>
-    </div>
+      <div class="mast-right" id="topIcons">
+        <a class="mast-link" id="iconTikTok" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+    </header>
 
-    <h1 class="hero-title">
-      <span class="grad-text" id="heroLine1">Mabar Bareng Wan.</span>
-      <span class="white-text" id="heroLine2">Private Server.</span>
-    </h1>
+    <section class="hero-grid" aria-label="Profil dan informasi utama">
+      <div class="avatar-cell">
+        <div class="avatar-box" id="avatar">
+          <img src="./avatar.jpg" alt="Wan" onerror="this.remove();this.parentElement.innerHTML='<div class=avatar-fallback>W</div>'">
+        </div>
+        <div class="avatar-caption">
+          <span>HOST // WAN</span>
+          <span id="captionHandle">@IRAWANLIRA</span>
+        </div>
+      </div>
 
-    <p class="hero-sub" id="tagline">
-      Follow TikTok <strong id="handleInline">@irawanlira</strong> dulu untuk membuka akses Private Server Roblox. Setelah follow, tombol join terbuka otomatis.
-    </p>
+      <div class="hero-cell">
+        <div class="kicker-row">
+          <span class="tag tag-accent">LIVE STREAM</span>
+          <span class="tag" id="accessTag">STATUS: TERKUNCI</span>
+        </div>
 
-    <div class="cta-row" id="actions">
-      <a class="pill-btn pill-follow" id="followBtn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" id="followIcon" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.62c.27 0 .53.04.77.12V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48z"/></svg>
-        <span id="followLabel">1. Follow @irawanlira</span>
-      </a>
+        <h1 class="hero-title">
+          <span id="heroLine1">MABAR BARENG WAN.</span><br>
+          <span class="hl" id="heroLine2">PRIVATE SERVER.</span>
+        </h1>
 
-      <a class="pill-btn pill-ps" id="psBtn" role="link" aria-disabled="true" tabindex="0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="psIcon" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <span id="psText">2. Terkunci</span>
-      </a>
-    </div>
+        <p class="hero-desc">
+          Follow akun TikTok <strong id="handleInline">@irawanlira</strong> terlebih dahulu untuk membuka akses Private Server Roblox. Setelah follow, tombol join terbuka otomatis.
+        </p>
+      </div>
+    </section>
 
-    <div class="feedback">
-      <div class="progress" id="progress" aria-hidden="true"><span id="bar"></span></div>
-      <p class="status" id="status" role="status" aria-live="polite">Klik Follow dulu untuk membuka Private Server.</p>
-      <button type="button" class="copy-link hidden" id="copyBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span id="copyText">Salin Link PS</span>
-      </button>
-    </div>
+    <main class="action-grid" id="actions">
+      <section class="step-cell" id="step1" aria-labelledby="s1-title">
+        <div>
+          <div class="step-top">
+            <span class="step-num">LANGKAH 01</span>
+            <span class="tag" id="s1-badge">WAJIB</span>
+          </div>
+          <div style="margin-top: 0.9rem;">
+            <h2 class="step-title" id="s1-title">Follow TikTok</h2>
+            <p class="step-copy">Klik tombol di bawah, follow akun @irawanlira, lalu kembali ke halaman ini.</p>
+          </div>
+        </div>
+
+        <div>
+          <a class="btn btn-follow" id="followBtn" target="_blank" rel="noopener">
+            <span id="followLabel">Follow @irawanlira</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" id="followIcon" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <div class="progress" id="progress" aria-hidden="true"><span id="bar"></span></div>
+          <p class="status" id="status" role="status" aria-live="polite">Menunggu klik follow.</p>
+        </div>
+      </section>
+
+      <section class="step-cell" id="step2" aria-labelledby="s2-title">
+        <div>
+          <div class="step-top">
+            <span class="step-num">LANGKAH 02</span>
+            <span class="tag" id="s2-badge">TERKUNCI</span>
+          </div>
+          <div style="margin-top: 0.9rem;">
+            <h2 class="step-title" id="s2-title">Private Server</h2>
+            <p class="step-copy" id="s2-hint">Tombol join otomatis terbuka setelah Langkah 01 selesai.</p>
+          </div>
+        </div>
+
+        <div>
+          <a class="btn btn-ps" id="psBtn" role="link" aria-disabled="true" tabindex="0">
+            <span id="psText">Terkunci — Follow Dulu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" id="psIcon" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </a>
+          <button type="button" class="btn btn-copy hidden" id="copyBtn">
+            <span id="copyText">Salin Link PS</span>
+          </button>
+        </div>
+      </section>
+    </main>
 
     <section class="extras" id="extras" aria-label="Link lainnya"></section>
-  </main>
 
-  <!-- Custom Neon Horizon & Cyber Portal Visual (pengganti ilustrasi robot) -->
-  <div class="stage-bg" aria-hidden="true">
-    <div class="stage-glow"></div>
-    <svg class="stage-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
-          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.75"/>
-          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.4"/>
-        </linearGradient>
-        <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#05050a" stop-opacity="0.96"/>
-        </linearGradient>
-      </defs>
-      <path d="M0 175 Q 240 95 480 150 T 960 140 T 1440 115 L 1440 240 L 0 240 Z" fill="url(#waveFill)" stroke="url(#waveGrad1)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-      <path d="M0 205 Q 320 140 680 180 T 1440 160 L 1440 240 L 0 240 Z" fill="#06060c" fill-opacity="0.82" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-    </svg>
-
-    <svg class="stage-portal" viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
-      <defs>
-        <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ff3cc7" stop-opacity="0.55"/>
-          <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
-          <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#ff3cc7" stop-opacity="0.7"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="320" cy="96" rx="280" ry="56" fill="url(#portalCore)"/>
-      <ellipse cx="320" cy="100" rx="210" ry="34" fill="none" stroke="url(#ringGrad)" stroke-width="1.8" stroke-opacity="0.85"/>
-      <ellipse cx="320" cy="102" rx="140" ry="20" fill="none" stroke="#ff3cc7" stroke-opacity="0.6" stroke-width="1.5"/>
-      <ellipse cx="320" cy="103" rx="75" ry="10" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5"/>
-    </svg>
-
-    <span class="orb orb-left-lg"></span>
-    <span class="orb orb-right-lg"></span>
-    <span class="orb orb-left-sm"></span>
-    <span class="orb orb-right-sm"></span>
+    <section class="spec-bar" aria-label="Detail akses">
+      <div class="spec-cell">
+        <span class="spec-label">AKUN TIKTOK</span>
+        <span class="spec-val" id="specHandle">@IRAWANLIRA</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-label">SERVER</span>
+        <span class="spec-val">ROBLOX PRIVATE</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-label">AKSES</span>
+        <span class="spec-val" id="specAccess">FOLLOW DULU</span>
+      </div>
+    </section>
   </div>
 
 <script>
   // ====================== CONFIG — CUKUP EDIT DI SINI ======================
   const CONFIG = {
-    displayName: "Wan",
-    heroLine1: "Mabar Bareng Wan.",
-    heroLine2: "Private Server.",
+    displayName: "WAN // LIVE HUB",
+    heroLine1: "MABAR BARENG WAN.",
+    heroLine2: "PRIVATE SERVER.",
     tiktokUsername: "irawanlira",                                                      // username @ di TikTok
     privateServerUrl: "https://www.roblox.com/share?code=85972cdf536b7a498fc489a3f89769f7&type=Server",
     unlockSeconds: 8,                                                                  // jeda sebelum tombol PS terbuka
@@ -622,8 +624,11 @@
   $("brandName").textContent = CONFIG.displayName;
   $("heroLine1").textContent = CONFIG.heroLine1;
   $("heroLine2").textContent = CONFIG.heroLine2;
+  $("handleText").textContent = "@" + cleanHandle;
+  $("captionHandle").textContent = "@" + cleanHandle.toUpperCase();
   $("handleInline").textContent = "@" + cleanHandle;
-  $("followLabel").textContent = "1. Follow @" + cleanHandle;
+  $("specHandle").textContent = "@" + cleanHandle.toUpperCase();
+  $("followLabel").textContent = "Follow @" + cleanHandle;
   $("iconTikTok").href = tiktokUrl;
   followBtn.href = tiktokUrl;
 
@@ -632,49 +637,49 @@
     img.src = CONFIG.avatarUrl;
     img.alt = CONFIG.displayName;
     $("avatar").replaceChildren(img);
-    document.querySelector(".brand-thumb").replaceChildren(img.cloneNode());
   }
 
   function addExtraLink(url, label, svgPath) {
     if (!url) return;
     const a = document.createElement("a");
-    a.className = "extra-pill";
+    a.className = "extra-cell";
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener";
-    a.innerHTML = svgPath + "<span>" + label + "</span>";
+    a.innerHTML = "<span>" + label + "</span>" + svgPath;
     $("extras").appendChild(a);
-
-    const icon = document.createElement("a");
-    icon.className = "icon-btn";
-    icon.href = url;
-    icon.target = "_blank";
-    icon.rel = "noopener";
-    icon.setAttribute("aria-label", label);
-    icon.innerHTML = svgPath;
-    $("topIcons").appendChild(icon);
   }
 
   addExtraLink(
     CONFIG.discordUrl,
-    "Join Discord",
-    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.7 19.7 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>'
+    "Join Discord Wan",
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>'
   );
   addExtraLink(
     CONFIG.donateUrl,
-    "Saweria",
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'
+    "Dukung / Saweria",
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>'
   );
 
   function unlock() {
     localStorage.setItem(KEY, "1");
     followBtn.classList.add("done");
-    $("followIcon").innerHTML = '<polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    $("followIcon").innerHTML = '<polyline points="20 6 9 17 4 12"/>';
     $("followLabel").textContent = "Sudah Follow";
+    $("s1-badge").textContent = "SELESAI";
+    $("s1-badge").classList.add("tag-ok");
 
     $("progress").classList.remove("show");
-    $("status").textContent = "Akses terbuka! Klik Join Private Server untuk langsung masuk.";
+    $("status").textContent = "Terverifikasi. Akses server sudah dibuka.";
     $("status").classList.add("ok");
+
+    $("step2").classList.add("is-unlocked");
+    $("s2-badge").textContent = "TERBUKA";
+    $("s2-badge").classList.add("tag-accent");
+    $("s2-hint").textContent = "Klik tombol di bawah untuk masuk ke Private Server Roblox.";
+    $("accessTag").textContent = "STATUS: TERBUKA";
+    $("accessTag").classList.add("tag-ok");
+    $("specAccess").textContent = "SIAP JOIN";
 
     psBtn.href = CONFIG.privateServerUrl;
     psBtn.target = "_blank";
@@ -682,7 +687,7 @@
     psBtn.removeAttribute("aria-disabled");
     psBtn.removeAttribute("role");
     psBtn.classList.add("unlocked");
-    $("psIcon").innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
+    $("psIcon").innerHTML = '<path d="M5 12h14M13 6l6 6-6 6"/>';
     $("psText").textContent = "Join Private Server";
     copyBtn.classList.remove("hidden");
   }
@@ -697,7 +702,7 @@
       timer = null;
       unlock();
     } else {
-      $("status").textContent = "Memverifikasi follow... " + left + " detik";
+      $("status").textContent = "Memverifikasi follow... " + String(left).padStart(2, "0") + " detik";
     }
   }
 
@@ -716,14 +721,14 @@
   psBtn.addEventListener("click", (e) => {
     if (psBtn.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
-      $("status").textContent = "Klik tombol Follow @" + cleanHandle + " dulu ya.";
+      $("status").textContent = "Klik Follow @" + cleanHandle + " dulu di Langkah 01.";
     }
   });
 
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CONFIG.privateServerUrl);
-      $("copyText").textContent = "Tersalin! Paste di Chrome/Safari";
+      $("copyText").textContent = "Link Tersalin";
       setTimeout(() => { $("copyText").textContent = "Salin Link PS"; }, 2500);
     } catch {
       prompt("Salin link Private Server di bawah:", CONFIG.privateServerUrl);
